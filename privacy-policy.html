@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+      content="default-src 'self'; connect-src 'self' https://irem-place-counts.iremusicale.workers.dev; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
     />
     <link rel="icon" href="public/media/images/shared/branding/IREM_Logo.png" />
     <title>Privacy Policy | IREM</title>
@@ -48,7 +48,7 @@
       <div class="legal-page">
         <div class="legal-container">
           <h1 class="legal-title">Privacy Policy</h1>
-          <p class="legal-meta">Effective date: February 22, 2026</p>
+          <p class="legal-meta">Effective date: December 14, 2026</p>
           <p class="legal-intro">
             IREM (Institut de Recherche et Exploration Musicale) is committed to
             protecting your personal information in accordance with the Act
@@ -68,38 +68,62 @@
 
           <section class="legal-section">
             <h2>2. Information We Collect</h2>
+            <p>When you email us, you choose what to include in your inquiry.
+              We may receive your name, organization, work email address and
+              the details of your project.</p>
+            <h3 id="location-counts">Optional location counts</h3>
             <p>
-              The only personal information we collect is what you voluntarily
-              provide when you contact us by email:
+              IREM and Open 3D Winds ask whether we may count page views by
+              approximate city, state or province. This option is off until
+              you select <strong>Allow</strong>. Choosing <strong>Decline</strong>
+              leaves the site and its downloads available.
             </p>
-            <ul>
-              <li>Your name</li>
-              <li>Your company or institution name (if applicable)</li>
-              <li>Your work email address</li>
-              <li>The contents of your project inquiry</li>
-            </ul>
             <p>
-              We do not collect any information automatically. We do not use
-              cookies, tracking technologies, analytics tools, or any
-              third-party scripts that collect data about your visit.
+              If you allow it, your browser sends the site, page path and an
+              indication of whether you arrived from another site or directly.
+              Cloudflare uses the network IP address to estimate a city and
+              region. This can reflect your network or VPN. We never request
+              your device’s GPS location.
+            </p>
+            <p>
+              Our counter stores daily totals by site, page, approximate area
+              and verified bot status when available. It does not store IP
+              addresses, visitor identifiers, precise coordinates, referring
+              addresses or search parameters. It sets no cookies.
+            </p>
+            <p>
+              Open 3D Winds also uses
+              <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a>
+              for separate, cookieless page and performance statistics. The
+              location choice applies only to the optional city and region counts.
             </p>
           </section>
 
           <section class="legal-section">
             <h2>3. Why We Collect It</h2>
             <p>
-              We collect this information solely to respond to your inquiry and,
-              if applicable, to discuss a potential project or collaboration. We
-              do not use it for marketing, profiling, or any other purpose
-              without your explicit consent.
+              We use your email to answer your inquiry and discuss a potential
+              project. We use the counts to see which pages attract interest
+              and where our audience is located. We do not link counts to email
+              inquiries or use them to build visitor profiles.
             </p>
           </section>
 
           <section class="legal-section">
             <h2>4. Legal Basis</h2>
             <p>
-              We collect and process your information based on your consent,
-              given at the time you contact us by email.
+              You consent to our use of your email when you contact us.
+              Separately, you can change your choice about location counts at
+              any time using <strong>Location settings</strong> at the bottom
+              of the page. We store only that choice in your browser’s local
+              storage for this site. If storage is blocked, the choice applies
+              only to the current page.
+            </p>
+            <p>
+              Declining stops future location counts. It does not remove
+              earlier totals, which have no visitor ID. When your browser
+              signals Global Privacy Control or Do Not Track, our location
+              counter stays off.
             </p>
           </section>
 
@@ -116,17 +140,22 @@
           <section class="legal-section">
             <h2>6. Sharing and Disclosure</h2>
             <p>
-              We do not sell, rent, or share your personal information with any
-              third party, except where required by law.
+              We do not sell or rent personal information. Cloudflare provides
+              hosting and processes requests for our counter. Data may be
+              processed outside Québec. We restrict access to the reports
+              and do not publish the counts. We may disclose information when
+              required by law.
             </p>
           </section>
 
           <section class="legal-section">
             <h2>7. Data Retention</h2>
             <p>
-              We retain your email correspondence only for as long as necessary
-              to manage your inquiry. If you would like your information
-              deleted, please contact us and we will act promptly.
+              We keep email correspondence only as long as needed to handle
+              your inquiry. Contact us if you would like it deleted.
+              As new location counts arrive, we remove totals outside the
+              latest 90 days. Your preference remains in this browser until
+              you change it or clear site data.
             </p>
           </section>
 
@@ -200,5 +229,6 @@
 
     <script src="js/config.js"></script>
     <script src="js/main.js?v=394c804202"></script>
+    <script defer src="js/places.js?v=7ec14dec0b"></script>
   </body>
 </html>

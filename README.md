@@ -83,8 +83,8 @@ The site stores the selected theme in local storage and the last displayed logo 
 
 The design uses IREM's existing navy identity, project photographs, and software screenshots. See [the design notes](docs/design.md) for layout and typography choices. Navigation and project details work without site scripts.
 
-The site includes no analytics. `_headers` sets `Cache-Control: public, max-age=0, must-revalidate, no-transform` to prevent Cloudflare's automatic beacon injection. See [Cloudflare's explanation](https://developers.cloudflare.com/web-analytics/faq/).
+The optional location counter in js/places.js runs on the published sites only after a visitor selects Allow. It respects Global Privacy Control and Do Not Track. The browser stores the choice under a site-specific key and sends no cookie, referrer address or query string to the counter. The English and French privacy pages explain the daily totals and the 90-day window. The Cloudflare Worker has no public read endpoint. Keep the private dashboard and database configuration outside this repository.
 
-Pages restrict scripts and styles to the site's origin. Each 404 page additionally permits its small inline root initializer through an exact CSP hash. This lets nested missing URLs resolve assets on both hosting paths. If that initializer changes, update its hash; validation checks it.
+The response header in `_headers` retains `no-transform` to prevent automatic beacon injection. Scripts and styles load from this site. The 14 English and French pages allow a connection to the counter's exact origin. Each 404 page additionally permits its small inline root initializer through an exact CSP hash. This lets nested missing URLs resolve assets on both hosting paths. If that initializer changes, update its hash; validation checks it.
 
 Metadata uses `https://irem.page/` as the primary address. Private historical plans, image prompts, and copy are stored in `docs/archive/` and excluded from publication. Use this README for current setup and publishing commands.
