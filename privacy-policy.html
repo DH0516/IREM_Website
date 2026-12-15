@@ -71,19 +71,26 @@
             <p>When you email us, you choose what to include in your inquiry.
               We may receive your name, organization, work email address and
               the details of your project.</p>
-            <h3 id="location-counts">Optional location counts</h3>
+            <h3 id="location-counts">Optional visitor and location counts</h3>
             <p>
-              IREM and Open 3D Winds ask whether we may count page views by
-              approximate city, state or province. This option is off until
-              you select <strong>Allow</strong>. Choosing <strong>Decline</strong>
-              leaves the site and its downloads available.
+              IREM and Open 3D Winds ask whether we may count page views and
+              monthly visitors by approximate city and region. Counting starts
+              only if you select <strong>Allow</strong>. All pages and downloads
+              remain available if you select <strong>Decline</strong>.
             </p>
             <p>
-              If you allow it, your browser sends the site, page path and an
-              indication of whether you arrived from another site or directly.
-              Cloudflare uses the network IP address to estimate a city and
-              region. This can reflect your network or VPN. We never request
-              your device’s GPS location.
+              Your browser sends the site, page path, current month and whether
+              this is its first visit that month, a return visit, an unclassified
+              visit or another page view. Cloudflare estimates your area from
+              the IP address of your connection. A VPN can affect that estimate.
+              We never request your device’s GPS location.
+            </p>
+            <p>
+              We count a browser once per site address per calendar month (UTC).
+              Its first counted page and approximate location determine where
+              it appears in the monthly totals. Different browsers, devices or
+              cleared site data can cause someone to be counted again. People
+              sharing one browser profile can count as one.
             </p>
             <p>
               Our counter stores daily totals by site, page, approximate area
@@ -95,7 +102,7 @@
               Open 3D Winds also uses
               <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a>
               for separate, cookieless page and performance statistics. The
-              location choice applies only to the optional city and region counts.
+              choice above applies only to the optional visitor and location counts.
             </p>
           </section>
 
@@ -113,15 +120,16 @@
             <h2>4. Legal Basis</h2>
             <p>
               You consent to our use of your email when you contact us.
-              Separately, you can change your choice about location counts at
-              any time using <strong>Location settings</strong> at the bottom
-              of the page. We store only that choice in your browser’s local
-              storage for this site. If storage is blocked, the choice applies
-              only to the current page.
+              You can change your choice about visitor and location counts
+              in <strong>Location settings</strong> at the bottom of the page.
+              The counter saves your choice in local storage and, if you allow
+              counting, the last month this browser was counted. If storage is
+              blocked, your choice applies to this page only. A visit we cannot
+              classify goes into the visit total only.
             </p>
             <p>
-              Declining stops future location counts. It does not remove
-              earlier totals, which have no visitor ID. When your browser
+              Declining stops future counts and removes the saved month. It
+              leaves earlier totals in place. When your browser
               signals Global Privacy Control or Do Not Track, our location
               counter stays off.
             </p>
@@ -155,7 +163,8 @@
               your inquiry. Contact us if you would like it deleted.
               As new location counts arrive, we remove totals outside the
               latest 90 days. Your preference remains in this browser until
-              you change it or clear site data.
+              you change it or clear site data. Each new month counted
+              replaces the previous month in this browser.
             </p>
           </section>
 
