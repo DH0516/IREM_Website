@@ -74,21 +74,29 @@
               organisation, de votre adresse courriel professionnelle et des
               détails de votre projet.
             </p>
-            <h3 id="location-counts">Statistiques géographiques facultatives</h3>
+            <h3 id="location-counts">Statistiques facultatives sur les visites et les régions</h3>
             <p>
               IREM et Open 3D Winds vous demandent la permission de compter les
-              pages vues selon votre ville et votre province ou État. Cette
-              fonction reste désactivée tant que vous ne choisissez pas
+              pages vues et les visiteurs par mois, par ville et par région.
+              Le comptage commence seulement si vous choisissez
               <strong>Autoriser</strong>. Si vous choisissez <strong>Refuser</strong>,
-              le site et tous les téléchargements restent accessibles.
+              toutes les pages et tous les téléchargements restent accessibles.
             </p>
             <p>
-              Si vous acceptez, votre navigateur transmet le nom du site, le
-              chemin de la page et une indication précisant si vous arrivez
-              directement ou depuis un autre site. Cloudflare estime votre
-              ville et votre région à partir de l’adresse IP de votre connexion.
-              Cette estimation peut correspondre à votre réseau ou à votre VPN.
-              Nous ne demandons jamais la position GPS de votre appareil.
+              Votre navigateur transmet le nom du site, le chemin de la page,
+              le mois en cours et le type de visite (première visite du mois,
+              visite de retour, visite non classée ou autre page vue). Cloudflare
+              estime votre région à partir de l’adresse IP de votre connexion.
+              Un VPN peut modifier cette estimation. Nous ne demandons jamais
+              la position GPS de votre appareil.
+            </p>
+            <p>
+              Nous comptons chaque navigateur une fois par adresse de site et
+              par mois civil (UTC), selon la première page comptée et la région
+              estimée lors de cette visite. Si vous changez de navigateur ou
+              d’appareil ou effacez les données du site, vous pouvez être compté
+              à nouveau. Plusieurs personnes qui partagent le même profil de
+              navigateur peuvent compter pour une seule.
             </p>
             <p>
               Notre compteur conserve des totaux quotidiens par site, par page
@@ -103,7 +111,7 @@
               <a href="https://www.cloudflare.com/fr-fr/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a>
               pour obtenir des statistiques distinctes sur les pages et leur
               performance, sans témoins. Votre choix concerne seulement les
-              statistiques facultatives par ville et par région.
+              statistiques facultatives sur les visites et les régions.
             </p>
           </section>
 
@@ -123,14 +131,16 @@
             <p>
               En nous écrivant, vous consentez à ce que nous utilisions votre
               courriel pour vous répondre. Vous pouvez modifier votre choix
-              concernant les statistiques géographiques dans les
+              concernant les statistiques de visite dans les
               <strong>Réglages de confidentialité</strong> au bas de la page.
-              Le stockage local de votre navigateur conserve uniquement votre
-              choix pour ce site. Si vous bloquez ce stockage, votre choix ne
-              s’applique qu’à la page en cours.
+              Le compteur enregistre votre choix dans le stockage local de ce
+              navigateur. Si vous acceptez, il y conserve aussi le dernier
+              mois où il a compté ce navigateur. Si vous bloquez le stockage,
+              votre choix ne vaut que pour la page en cours. Une visite non
+              classée compte uniquement dans le total des visites.
             </p>
             <p>
-              Un refus empêche les comptages futurs. Les totaux antérieurs
+              Un refus arrête le comptage et efface le mois enregistré. Les totaux antérieurs
               restent en place, car ils ne contiennent aucun identifiant de
               visiteur. Le compteur géographique reste désactivé si votre
               navigateur émet le signal Global Privacy Control ou Do Not Track.
@@ -168,7 +178,8 @@
               nouveaux totaux géographiques sont enregistrés, nous supprimons
               ceux qui dépassent la période des 90 derniers jours. Votre choix
               reste enregistré jusqu’à ce que vous le modifiiez ou effaciez
-              les données du site dans ce navigateur.
+              les données du site dans ce navigateur. Chaque nouveau mois
+              compté remplace le mois précédent dans le navigateur.
             </p>
           </section>
 

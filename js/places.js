@@ -1,4 +1,4 @@
-// Optional location counts. Only the chosen setting is saved in this browser.
+// Optional counts. The browser keeps the choice and a single calendar month for this site.
 (() => {
   "use strict";
   const site = "irem";
@@ -36,47 +36,106 @@
   ];
   if (!pages.includes(page)) return;
 
-  const key = "irem.locationCounts." + site + ".v1";
+  const oldKey = "irem.locationCounts." + site + ".v1";
+  const key = "irem.locationCounts." + site + ".v2";
+  const monthKey = "irem.countedMonth." + site;
   const blocked = () => navigator.globalPrivacyControl === true ||
     navigator.doNotTrack === "1" || window.doNotTrack === "1";
   if (blocked()) return;
+
   function preference() {
     try {
       const saved = localStorage.getItem(key);
       if (saved === "allow" || saved === "decline") return saved;
+      // An earlier refusal stands. Allowing location alone did not cover this count.
+      if (localStorage.getItem(oldKey) === "decline") return "decline";
     } catch { /* With storage disabled the choice applies to this page only. */ }
     return "";
   }
   let current = preference();
+  let savedChoice = current !== "";
   let sent = false;
+
+  function startsVisit() {
+    const type = performance.getEntriesByType("navigation")[0]?.type;
+    if (type === "reload" || type === "back_forward") return false;
+    if (document.referrer) {
+      try {
+        const ref = new URL(document.referrer);
+        if (ref.origin === location.origin && ref.pathname.startsWith(prefix + "/")) return false;
+      } catch { /* No usable referring page. */ }
+    }
+    return true;
+  }
+
+  async function report(canMark) {
+    const entry = startsVisit();
+    let month = new Date().toISOString().slice(0, 7);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (blocked() || current !== "allow" || (savedChoice && preference() !== "allow")) return;
+      let action = entry ? "entry" : "view";
+      let previous = null;
+      if (canMark && savedChoice) {
+        try {
+          previous = localStorage.getItem(monthKey);
+          if (previous !== month) {
+            // Reserve the month before sending so a navigation cannot count it again.
+            localStorage.setItem(monthKey, month);
+            action = "first";
+          } else if (entry) {
+            action = "return";
+          }
+        } catch { /* The page can still be counted without classifying the visit. */ }
+      }
+      // Send the current reporting month, never the stored value or a browser ID.
+      let response;
+      try {
+        response = await fetch(endpoint + "/v2/" + site + "/" + month + "/" + action + page, {
+          method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer",
+          keepalive: true, redirect: "error", cache: "no-store"
+        });
+      } catch { /* A later page can try again. */ }
+      if (response?.ok) return;
+      if (action === "first" && preference() === "allow") {
+        try {
+          if (localStorage.getItem(monthKey) === month) {
+            if (previous === null) localStorage.removeItem(monthKey);
+            else localStorage.setItem(monthKey, previous);
+          }
+        } catch { /* Storage can be disabled while the request is in flight. */ }
+      }
+      if (response?.status !== 409) return;
+      const corrected = response.headers.get("X-Count-Month");
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(corrected)) return;
+      month = corrected;
+    }
+  }
 
   function count() {
     if (current !== "allow" || blocked() || sent || document.prerendering) return;
     sent = true;
-    let action = "entry";
-    if (document.referrer) {
-      try {
-        const ref = new URL(document.referrer);
-        if (ref.origin === location.origin && ref.pathname.startsWith(prefix + "/")) action = "view";
-      } catch { /* No usable referring page. */ }
+    // Serialize the first visit across tabs. Without a lock, leave the visit unclassified.
+    let started = false;
+    if (savedChoice && navigator.locks?.request) {
+      navigator.locks.request(monthKey, () => {
+        started = true;
+        return report(true);
+      }).catch(() => { if (!started) return report(false); });
+    } else {
+      void report(false);
     }
-    // No request body, query string, referrer, account identifier or cookie.
-    fetch(endpoint + "/v1/" + site + "/" + action + page, {
-      method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer",
-      keepalive: true, redirect: "error", cache: "no-store"
-    }).catch(() => {});
   }
   document.addEventListener("prerenderingchange", count, { once: true });
 
   const french = document.documentElement.lang === "fr";
   const words = french ? {
-    prompt: "Autorisez-vous IREM à compter les pages vues par ville et par province ou État ?",
-    detail: "Cloudflare estime votre emplacement à partir de votre adresse IP.",
+    prompt: "Autorisez-vous IREM à compter les pages vues et les visiteurs par mois, par ville ou par région ?",
+    detail: "Cloudflare estime votre région à partir de votre adresse IP. Votre navigateur conserve le mois pour reconnaître les visites suivantes.",
     policy: "Confidentialité", yes: "Autoriser", no: "Refuser",
     settings: "Réglages de confidentialité", on: "Comptage activé", off: "Comptage désactivé"
   } : {
-    prompt: "May IREM count page views by city and state or province?",
-    detail: "Cloudflare estimates your location from your IP address.",
+    prompt: "May IREM count page views and monthly visitors by city or region?",
+    detail: "Cloudflare estimates your area from your IP address. Your browser saves the month to recognize return visits.",
     policy: "Privacy", yes: "Allow", no: "Decline",
     settings: "Location settings", on: "Location counts on", off: "Location counts off"
   };
@@ -125,7 +184,17 @@
   }
   function choose(value) {
     current = value;
-    try { localStorage.setItem(key,value); } catch { /* The page still works without storage. */ }
+    savedChoice = false;
+    try {
+      localStorage.setItem(key, value);
+      savedChoice = true;
+    } catch { /* The page still works without storage. */ }
+    if (value === "decline") {
+      try {
+        localStorage.removeItem(monthKey);
+        localStorage.setItem(oldKey, "decline");
+      } catch { /* No persistent data is required. */ }
+    }
     show(false);
     count();
     edit.focus({preventScroll:true});
@@ -143,8 +212,9 @@
     }
   });
   window.addEventListener("storage", event => {
-    if (event.key !== key && event.key !== null) return;
+    if (event.key !== key && event.key !== oldKey && event.key !== null) return;
     current = preference();
+    savedChoice = current !== "";
     show(!current);
   });
   show(!current);
