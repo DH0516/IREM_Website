@@ -129,15 +129,15 @@
 
   const french = document.documentElement.lang === "fr";
   const words = french ? {
-    prompt: "Autorisez-vous IREM à compter les pages vues et les visiteurs par mois, par ville ou par région ?",
-    detail: "Cloudflare estime votre région à partir de votre adresse IP. Votre navigateur conserve le mois pour reconnaître les visites suivantes.",
-    policy: "Confidentialité", yes: "Autoriser", no: "Refuser",
-    settings: "Réglages de confidentialité", on: "Comptage activé", off: "Comptage désactivé"
+    prompt: "Témoins et technologies similaires",
+    detail: "Avec votre accord, nous utilisons le stockage local de votre navigateur pour mesurer la fréquentation du site.",
+    policy: "Politique de confidentialité", yes: "Accepter", no: "Refuser",
+    settings: "Réglages de confidentialité", on: "Statistiques facultatives activées", off: "Statistiques facultatives désactivées"
   } : {
-    prompt: "May IREM count page views and monthly visitors by city or region?",
-    detail: "Cloudflare estimates your area from your IP address. Your browser saves the month to recognize return visits.",
-    policy: "Privacy", yes: "Allow", no: "Decline",
-    settings: "Location settings", on: "Location counts on", off: "Location counts off"
+    prompt: "Cookies and similar technologies",
+    detail: "With your permission, we use browser storage to measure site traffic.",
+    policy: "Privacy policy", yes: "Accept", no: "Decline",
+    settings: "Privacy settings", on: "Optional analytics on", off: "Optional analytics off"
   };
   const host = document.createElement("div");
   host.id = "irem-places";
