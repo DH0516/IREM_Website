@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+      content="default-src 'self'; connect-src 'self' https://irem-place-counts.iremusicale.workers.dev; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
     />
     <link rel="icon" href="../public/media/images/shared/branding/IREM_Logo.png" />
     <title>Politique de confidentialité | IREM</title>
@@ -48,7 +48,7 @@
       <div class="legal-page">
         <div class="legal-container">
           <h1 class="legal-title">Politique de confidentialité</h1>
-          <p class="legal-meta">Date d'entrée en vigueur : 22 février 2026</p>
+          <p class="legal-meta">Date d'entrée en vigueur : 14 décembre 2026</p>
           <p class="legal-intro">
             IREM (Institut de Recherche et Exploration Musicale) s'engage à
             protéger vos renseignements personnels conformément à la Loi sur la
@@ -69,41 +69,71 @@
           <section class="legal-section">
             <h2>2. Renseignements que nous recueillons</h2>
             <p>
-              Les seuls renseignements personnels que nous recueillons sont ceux
-              que vous nous fournissez volontairement lorsque vous communiquez
-              avec nous par courriel :
+              Lorsque vous nous écrivez, vous choisissez les renseignements à
+              inclure dans votre message. Il peut s’agir de votre nom, de votre
+              organisation, de votre adresse courriel professionnelle et des
+              détails de votre projet.
             </p>
-            <ul>
-              <li>Votre nom</li>
-              <li>Le nom de votre entreprise ou de votre établissement (le cas échéant)</li>
-              <li>Votre adresse courriel professionnelle</li>
-              <li>Le contenu de votre demande de projet</li>
-            </ul>
+            <h3 id="location-counts">Statistiques géographiques facultatives</h3>
             <p>
-              Nous ne recueillons aucun renseignement de façon automatique. Nous
-              n'utilisons pas de témoins (cookies), de technologies de suivi,
-              d'outils d'analyse ni aucun script tiers recueillant des données
-              sur votre visite.
+              IREM et Open 3D Winds vous demandent la permission de compter les
+              pages vues selon votre ville et votre province ou État. Cette
+              fonction reste désactivée tant que vous ne choisissez pas
+              <strong>Autoriser</strong>. Si vous choisissez <strong>Refuser</strong>,
+              le site et tous les téléchargements restent accessibles.
+            </p>
+            <p>
+              Si vous acceptez, votre navigateur transmet le nom du site, le
+              chemin de la page et une indication précisant si vous arrivez
+              directement ou depuis un autre site. Cloudflare estime votre
+              ville et votre région à partir de l’adresse IP de votre connexion.
+              Cette estimation peut correspondre à votre réseau ou à votre VPN.
+              Nous ne demandons jamais la position GPS de votre appareil.
+            </p>
+            <p>
+              Notre compteur conserve des totaux quotidiens par site, par page
+              et par zone géographique approximative. Il distingue les robots
+              vérifiés lorsque cette information est disponible. Il ne conserve
+              ni adresse IP, ni identifiant de visiteur, ni coordonnées précises,
+              ni adresse du site de provenance, ni paramètres de recherche.
+              Il ne dépose aucun témoin.
+            </p>
+            <p>
+              Open 3D Winds utilise aussi
+              <a href="https://www.cloudflare.com/fr-fr/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a>
+              pour obtenir des statistiques distinctes sur les pages et leur
+              performance, sans témoins. Votre choix concerne seulement les
+              statistiques facultatives par ville et par région.
             </p>
           </section>
 
           <section class="legal-section">
             <h2>3. Pourquoi nous les recueillons</h2>
             <p>
-              Nous recueillons ces renseignements uniquement pour répondre à
-              votre demande et, le cas échéant, pour discuter d'un projet ou
-              d'une collaboration potentielle. Nous ne les utilisons pas à des
-              fins de marketing, de profilage ni à toute autre fin sans votre
-              consentement explicite.
+              Nous utilisons votre courriel pour vous répondre et discuter
+              d’un éventuel projet. Les statistiques nous indiquent quelles
+              pages suscitent de l’intérêt et où se trouve notre public.
+              Nous ne les associons pas à vos courriels et ne créons pas
+              de profils de visiteurs.
             </p>
           </section>
 
           <section class="legal-section">
             <h2>4. Fondement juridique</h2>
             <p>
-              Nous recueillons et traitons vos renseignements sur la base de
-              votre consentement, donné au moment où vous communiquez avec nous
-              par courriel.
+              En nous écrivant, vous consentez à ce que nous utilisions votre
+              courriel pour vous répondre. Vous pouvez modifier votre choix
+              concernant les statistiques géographiques dans les
+              <strong>Réglages de confidentialité</strong> au bas de la page.
+              Le stockage local de votre navigateur conserve uniquement votre
+              choix pour ce site. Si vous bloquez ce stockage, votre choix ne
+              s’applique qu’à la page en cours.
+            </p>
+            <p>
+              Un refus empêche les comptages futurs. Les totaux antérieurs
+              restent en place, car ils ne contiennent aucun identifiant de
+              visiteur. Le compteur géographique reste désactivé si votre
+              navigateur émet le signal Global Privacy Control ou Do Not Track.
             </p>
           </section>
 
@@ -121,18 +151,24 @@
           <section class="legal-section">
             <h2>6. Communication et divulgation</h2>
             <p>
-              Nous ne vendons, ne louons ni ne communiquons vos renseignements
-              personnels à aucun tiers, sauf lorsque la loi l'exige.
+              Nous ne vendons ni ne louons vos renseignements personnels.
+              Cloudflare fournit des services d’hébergement et traite les
+              requêtes de notre compteur. Des données peuvent être traitées
+              à l’extérieur du Québec. Nous limitons l’accès aux rapports et
+              ne publions pas les totaux. Nous pouvons communiquer des
+              renseignements lorsque la loi l’exige.
             </p>
           </section>
 
           <section class="legal-section">
             <h2>7. Conservation des données</h2>
             <p>
-              Nous conservons votre correspondance par courriel seulement aussi
-              longtemps que nécessaire pour gérer votre demande. Si vous
-              souhaitez que vos renseignements soient supprimés, veuillez
-              communiquer avec nous et nous agirons sans délai.
+              Nous conservons les courriels le temps de traiter votre demande.
+              Vous pouvez nous demander de les supprimer. À mesure que de
+              nouveaux totaux géographiques sont enregistrés, nous supprimons
+              ceux qui dépassent la période des 90 derniers jours. Votre choix
+              reste enregistré jusqu’à ce que vous le modifiiez ou effaciez
+              les données du site dans ce navigateur.
             </p>
           </section>
 
@@ -210,5 +246,6 @@
 
     <script src="../js/config.js"></script>
     <script src="../js/main.js?v=394c804202"></script>
+    <script defer src="../js/places.js?v=7ec14dec0b"></script>
   </body>
 </html>
