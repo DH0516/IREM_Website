@@ -1,6 +1,6 @@
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-  Content-Security-Policy: default-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'self' 'sha256-Bi4RNglO+/KhxUxyo/wRJivtd+riaA8tE7EgpBKeB3g=' 'sha256-W+8yBuSLv32s4NzcxsRrJln3iiLCvquJtYaIyLz7B1w='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://irem-place-counts.iremusicale.workers.dev/v2/irem/; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'self' 'sha256-Bi4RNglO+/KhxUxyo/wRJivtd+riaA8tE7EgpBKeB3g=' 'sha256-W+8yBuSLv32s4NzcxsRrJln3iiLCvquJtYaIyLz7B1w=' 'sha256-hSCKOtxYoNViuW69E9OJJGw/6ak3367Ovkx98RXdn+E='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://irem-place-counts.iremusicale.workers.dev/v2/irem/; frame-ancestors 'none'
   Strict-Transport-Security: max-age=2592000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
