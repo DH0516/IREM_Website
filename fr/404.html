@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'sha256-W+8yBuSLv32s4NzcxsRrJln3iiLCvquJtYaIyLz7B1w='; object-src 'none'; base-uri 'self'; form-action 'self'"
+      content="default-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'self' 'sha256-W+8yBuSLv32s4NzcxsRrJln3iiLCvquJtYaIyLz7B1w='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'"
     />
     <!-- Set the root before resolving relative URLs on nested 404 requests. -->
     <script>
