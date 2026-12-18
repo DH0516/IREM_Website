@@ -6,7 +6,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'self' 'sha256-W+8yBuSLv32s4NzcxsRrJln3iiLCvquJtYaIyLz7B1w='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'"
+      content="default-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'self' 'sha256-W+8yBuSLv32s4NzcxsRrJln3iiLCvquJtYaIyLz7B1w=' 'sha256-hSCKOtxYoNViuW69E9OJJGw/6ak3367Ovkx98RXdn+E='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'"
     />
     <!-- Set the root before resolving relative URLs on nested 404 requests. -->
     <script>
@@ -20,7 +20,8 @@
     <meta name="robots" content="noindex" />
     <link rel="stylesheet" href="../css/style.css?v=c3e2f9d10b" />
   </head>
-  <body>
+  <body hidden inert>
+    <script>if (window.self === window.top) { document.body.hidden = false; document.body.removeAttribute("inert"); } else { window.stop(); }</script>
     <a class="skip-link" href="#main">Aller au contenu</a>
     <header class="navbar-wrapper">
       <nav class="navbar" aria-label="Navigation principale">

@@ -45,6 +45,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button:active, a:active { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 [hidden] { display: none !important; }
+@media (scripting: none) {
+  html:has(> body[hidden])::before { content: "Enable JavaScript to view this page."; }
+  html:lang(fr):has(> body[hidden])::before { content: "Activez JavaScript pour afficher cette page."; }
+}
 img { display: block; max-width: 100%; height: auto; }
 em { font-weight: inherit; }
 ul { padding-left: 1.3rem; }
