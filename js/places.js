@@ -36,8 +36,10 @@
   ];
   if (!pages.includes(page)) return;
 
-  const oldKey = "irem.locationCounts." + site + ".v1";
-  const key = "irem.locationCounts." + site + ".v2";
+  // A previous refusal still applies. Earlier permissions covered a different notice.
+  const prefixKey = "irem.locationCounts." + site;
+  const key = prefixKey + ".v3";
+  const previous = [prefixKey + ".v2", prefixKey + ".v1"];
   const monthKey = "irem.countedMonth." + site;
   const blocked = () => navigator.globalPrivacyControl === true ||
     navigator.doNotTrack === "1" || window.doNotTrack === "1";
@@ -46,15 +48,16 @@
   function preference() {
     try {
       const saved = localStorage.getItem(key);
-      if (saved === "allow" || saved === "decline") return saved;
-      // An earlier refusal stands. Allowing location alone did not cover this count.
-      if (localStorage.getItem(oldKey) === "decline") return "decline";
+      if (saved === "decline" || saved === "allow") return saved;
+      if (previous.some(name => localStorage.getItem(name) === "decline")) return "decline";
     } catch { /* With storage disabled the choice applies to this page only. */ }
     return "";
   }
   let current = preference();
   let savedChoice = current !== "";
   let sent = false;
+  const permitted = () => !blocked() && current === "allow" &&
+    (!savedChoice || preference() === "allow");
 
   function startsVisit() {
     const type = performance.getEntriesByType("navigation")[0]?.type;
@@ -72,7 +75,7 @@
     const entry = startsVisit();
     let month = new Date().toISOString().slice(0, 7);
     for (let attempt = 0; attempt < 2; attempt++) {
-      if (blocked() || current !== "allow" || (savedChoice && preference() !== "allow")) return;
+      if (!permitted()) return;
       let action = entry ? "entry" : "view";
       let previous = null;
       if (canMark && savedChoice) {
@@ -96,7 +99,7 @@
         });
       } catch { /* A later page can try again. */ }
       if (response?.ok) return;
-      if (action === "first" && preference() === "allow") {
+      if (action === "first" && permitted()) {
         try {
           if (localStorage.getItem(monthKey) === month) {
             if (previous === null) localStorage.removeItem(monthKey);
@@ -112,7 +115,7 @@
   }
 
   function count() {
-    if (current !== "allow" || blocked() || sent || document.prerendering) return;
+    if (!permitted() || sent || document.prerendering) return;
     sent = true;
     // Serialize the first visit across tabs. Without a lock, leave the visit unclassified.
     let started = false;
@@ -129,13 +132,13 @@
 
   const french = document.documentElement.lang === "fr";
   const words = french ? {
-    prompt: "Témoins et technologies similaires",
-    detail: "Avec votre accord, nous utilisons le stockage local de votre navigateur pour mesurer la fréquentation du site.",
+    prompt: "Statistiques facultatives",
+    detail: "Avec votre accord, IREM compte les visites par page et par mois. Votre adresse IP sert à estimer votre ville et à filtrer les robots. Votre navigateur garde votre choix et le mois compté. Vous pouvez changer d’avis en bas de page.",
     policy: "Politique de confidentialité", yes: "Accepter", no: "Refuser",
     settings: "Réglages de confidentialité", on: "Statistiques facultatives activées", off: "Statistiques facultatives désactivées"
   } : {
-    prompt: "Cookies and similar technologies",
-    detail: "With your permission, we use browser storage to measure site traffic.",
+    prompt: "Optional visitor counts",
+    detail: "With your consent, IREM counts visits by page and month. We use your IP to estimate your city and filter bots. Your browser saves your choice and the month counted. Change your choice at the bottom of any page.",
     policy: "Privacy policy", yes: "Accept", no: "Decline",
     settings: "Privacy settings", on: "Optional analytics on", off: "Optional analytics off"
   };
@@ -149,7 +152,9 @@
   };
   const sheet = make("link");
   sheet.rel = "stylesheet";
-  sheet.href = new URL(winds ? "places.css" : "../css/places.css", script.src).href;
+  const sheetURL = new URL(winds ? "places.css" : "../css/places.css", script.src);
+  sheetURL.search = new URL(script.src).search;
+  sheet.href = sheetURL.href;
   const panel = make("section");
   panel.setAttribute("aria-label", words.settings);
   const text = make("div");
@@ -192,7 +197,7 @@
     if (value === "decline") {
       try {
         localStorage.removeItem(monthKey);
-        localStorage.setItem(oldKey, "decline");
+        for (const name of previous) localStorage.setItem(name, "decline");
       } catch { /* No persistent data is required. */ }
     }
     show(false);
@@ -211,11 +216,16 @@
       edit.focus({preventScroll:true});
     }
   });
-  window.addEventListener("storage", event => {
-    if (event.key !== key && event.key !== oldKey && event.key !== null) return;
+  function syncPreference() {
     current = preference();
     savedChoice = current !== "";
     show(!current);
+  }
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null || previous.includes(event.key)) syncPreference();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) syncPreference();
   });
   show(!current);
   document.body.append(host);

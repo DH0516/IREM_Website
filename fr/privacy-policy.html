@@ -50,20 +50,22 @@
       <div class="legal-page">
         <div class="legal-container">
           <h1 class="legal-title">Politique de confidentialité</h1>
-          <p class="legal-meta">Date d'entrée en vigueur : 18 décembre 2026</p>
+          <p class="legal-meta">Date d'entrée en vigueur : 20 décembre 2026</p>
           <p class="legal-intro">
-            IREM (Institut de Recherche et Exploration Musicale) s'engage à
-            protéger vos renseignements personnels conformément à la Loi sur la
-            protection des renseignements personnels dans le secteur privé
-            (Loi 25 du Québec) et à la Loi sur la protection des renseignements
-            personnels et les documents électroniques (LPRPDE (PIPEDA)).
+            Cette politique vise les sites de l’IREM et d’Open 3D Winds.
+            Elle décrit le traitement de vos renseignements personnels et les
+            choix que vous accorde la législation applicable, dont la Loi sur la
+            protection des renseignements personnels dans le secteur privé du
+            Québec et la Loi sur la protection des renseignements personnels et
+            les documents électroniques (LPRPDE) du Canada.
           </p>
 
           <section class="legal-section">
             <h2>1. Qui sommes-nous</h2>
             <p>
-              IREM est une organisation de recherche et d'ingénierie établie à
-              Montréal, Québec, Canada. Vous pouvez nous joindre à l'adresse
+              L’IREM (Institut de Recherche et Exploration Musicale) est établi
+              à Montréal, au Québec, au Canada. Nous sommes responsables des
+              renseignements recueillis sur ces sites. Vous pouvez nous joindre à
               <span data-contact="email"></span>.
             </p>
           </section>
@@ -76,12 +78,13 @@
               organisation, de votre adresse courriel professionnelle et des
               détails de votre projet.
             </p>
-            <h3 id="location-counts">Statistiques facultatives sur les visites et les régions</h3>
+            <h3 id="location-counts" class="legal-section">Statistiques facultatives sur les visites et les régions</h3>
             <p>
-              Si vous choisissez <strong>Accepter</strong> sur IREM ou Open 3D Winds,
-              le site compte les pages vues et les visiteurs par mois, par ville
-              et par région. Si vous choisissez <strong>Refuser</strong>, toutes
-              les pages et tous les téléchargements restent accessibles.
+              Avec votre accord, l’IREM ou Open 3D Winds compte les pages vues
+              et les visiteurs par mois, par ville approximative et par région.
+              Vous pouvez consulter les deux sites sans donner cet accord.
+              Sur Open 3D Winds, sélectionnez <strong>Choose individually</strong>
+              pour régler séparément les visites, la performance et les téléchargements.
             </p>
             <p>
               Votre navigateur transmet le nom du site, le chemin de la page,
@@ -100,20 +103,67 @@
               navigateur peuvent compter pour une seule.
             </p>
             <p>
-              Notre compteur conserve des totaux quotidiens par site, par page
-              et par zone géographique approximative. Il distingue les robots
-              vérifiés lorsque cette information est disponible. Il ne conserve
-              ni adresse IP, ni identifiant de visiteur, ni coordonnées précises,
-              ni adresse du site de provenance, ni paramètres de recherche.
-              Il ne dépose aucun témoin.
+              Notre compteur regroupe ces totaux quotidiens par site, par page
+              et par zone géographique approximative. Il distingue les requêtes
+              qui semblent provenir de robots.
+            </p>
+            <h3 class="legal-section">Mesure facultative de la performance sur Open 3D Winds</h3>
+            <p>
+              Avec votre accord, votre navigateur charge
+              <a href="https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/" rel="noreferrer">Cloudflare Web Analytics</a>.
+              Il transmet à Cloudflare l’adresse de la page, celle de la page
+              de provenance si elle est disponible et des données de performance
+              comme le temps de chargement. Ce service mesure la fréquentation
+              et la performance sans témoins.
+            </p>
+            <h3 id="downloads" class="legal-section">Télécharger un fichier sur Open 3D Winds</h3>
+            <p>
+              Notre service de téléchargement exige votre accord pour compter
+              les demandes traitées avec succès par fichier, date (UTC) et
+              catégorie de robot. Si vous avez déjà accepté ce comptage, le
+              téléchargement commence dès que vous sélectionnez un fichier.
+              Sinon, <strong>Yes, download</strong> donne votre accord pour
+              cette seule demande. <strong>No</strong> annule le téléchargement.
+              Aucun des deux choix ne modifie vos réglages pour les pages.
             </p>
             <p>
-              Open 3D Winds utilise aussi
-              <a href="https://www.cloudflare.com/fr-fr/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a>
-              pour mesurer la fréquentation et la performance des pages sans
-              témoins. Quel que soit votre choix, le site compte les demandes
-              de téléchargement par fichier et par date (UTC). Il distingue
-              les robots vérifiés lorsque cette information est disponible.
+              Le compteur utilise votre adresse IP pour repérer les robots
+              probables. Il ne conserve pas votre emplacement lors du téléchargement.
+              Un contrôle de sécurité distinct limite temporairement les demandes
+              répétées pour préserver la disponibilité du service. Les demandes
+              directes de fichiers publics sur GitHub Pages ne passent pas par
+              notre service de téléchargement.
+            </p>
+            <h3 class="legal-section">Requêtes adressées à l’IREM</h3>
+            <p>
+              Même si vous refusez les statistiques facultatives, Cloudflare
+              fournit à l’IREM des totaux par page ou fichier, pays, état de
+              la réponse et présence d’un robot reconnu.
+            </p>
+            <h3 class="legal-section">Filtrage des robots dans nos rapports</h3>
+            <p>
+              Nous filtrons les requêtes qui semblent provenir de robots pour
+              éviter qu’elles ne gonflent nos statistiques de fréquentation et
+              de téléchargement. Pour chaque page comptée avec votre accord
+              et chaque téléchargement comptabilisé, notre compteur vérifie
+              en mémoire si votre adresse IP figure sur une liste locale de
+              plages d’adresses publiées pour les robots d’indexation, les
+              services d’intelligence artificielle et les outils de surveillance.
+              Il tient aussi compte des robots vérifiés par Cloudflare lorsque
+              ce renseignement est disponible.
+            </p>
+            <p>
+              Notre compteur ne transmet jamais votre adresse IP au fournisseur
+              de la liste. Il ne conserve que des totaux quotidiens, notamment
+              par catégorie de robot. Il ne dépose
+              aucun témoin et ne conserve ni adresse IP de visiteur, ni identifiant
+              de visiteur, ni coordonnées précises, ni adresse du site de
+              provenance, ni paramètres de recherche.
+            </p>
+            <p>
+              Une correspondance ne bloque pas l’accès au site et ne signifie
+              pas qu’il y a une attaque. Nos hébergeurs assurent séparément
+              la <a href="#security">protection contre les attaques</a>.
             </p>
           </section>
 
@@ -131,26 +181,57 @@
           <section class="legal-section">
             <h2>4. Fondement juridique</h2>
             <p>
-              En nous écrivant, vous consentez à ce que nous utilisions votre
-              courriel pour vous répondre. Vous pouvez modifier votre choix
-              concernant les statistiques de visite dans les
-              <strong>Réglages de confidentialité</strong> au bas de la page.
-              Le compteur enregistre votre choix dans le stockage local de ce
-              navigateur. Si vous acceptez, il y conserve aussi le dernier
-              mois où il a compté ce navigateur. Si vous bloquez le stockage,
-              votre choix ne vaut que pour la page en cours. Une visite non
-              classée compte uniquement dans le total des visites.
+              Les statistiques facultatives sur les visites et la performance
+              reposent sur votre consentement. Pour modifier ou retirer votre
+              accord, ouvrez les <strong>Réglages de confidentialité</strong>
+              au bas du site concerné. Si vous désactivez le comptage des
+              téléchargements, nous vous demanderons votre accord chaque fois.
+              Le retrait vaut pour l’avenir. Nous ne pouvons pas isoler votre
+              contribution aux totaux antérieurs.
             </p>
             <p>
-              Un refus désactive les statistiques facultatives sur les visites
-              et les régions et efface le mois enregistré. Les totaux antérieurs
-              restent en place. Les signaux Global Privacy Control et Do Not
-              Track désactivent aussi ces statistiques facultatives.
+              Votre navigateur garde votre choix en mémoire locale et, si vous
+              acceptez le comptage des visites, le dernier mois compté. Un refus
+              efface le mois enregistré. Si vous bloquez le stockage, votre choix
+              ne vaut que pour cette page. Les signaux Global Privacy Control
+              et Do Not Track désactivent les statistiques facultatives sur les
+              pages et exigent un nouveau choix à chaque téléchargement.
+            </p>
+            <p>
+              Lorsque le Règlement général sur la protection des données (RGPD)
+              de l’Union européenne s’applique, nous invoquons nos intérêts
+              légitimes à exploiter et à protéger nos sites, à surveiller leur
+              disponibilité et à répondre aux demandes générales, sous réserve
+              de vos droits et intérêts. Nous utilisons les renseignements que
+              vous fournissez pour préparer un contrat à votre demande. Vous
+              êtes libre de nous écrire, mais nous avons besoin d’une adresse
+              de réponse pour vous répondre.
             </p>
           </section>
 
           <section class="legal-section">
             <h2>5. Comment nous les conservons et les protégeons</h2>
+            <h3 id="security">Protection contre les attaques</h3>
+            <p>
+              Pour éviter que des téléchargements répétés ne surchargent le
+              service, notre service de téléchargement utilise votre adresse
+              IP pour produire un code temporaire qui change chaque minute.
+              Cloudflare utilise ce code pour limiter les requêtes. Nos rapports
+              ne conservent jamais ce code. Les personnes qui partagent un réseau
+              peuvent devoir patienter avant de réessayer. Cette protection
+              s’applique quels que soient vos choix de statistiques.
+            </p>
+            <p>
+              <a href="https://www.cloudflare.com/fr-fr/privacypolicy/" rel="noreferrer">Cloudflare</a>
+              traite les adresses IP et d’autres données sur les requêtes pour
+              aider à détecter et à bloquer les attaques qui pourraient rendre
+              le site inaccessible.
+              <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">GitHub Pages</a>
+              enregistre et conserve les adresses IP à des fins de sécurité
+              lorsque vous consultez Open 3D Winds ou la copie du site d’IREM
+              hébergée sur GitHub Pages.
+            </p>
+            <h3 class="legal-section">Demandes par courriel</h3>
             <p>
               Votre demande est reçue par courriel et conservée seulement aussi
               longtemps que nécessaire pour y répondre ou en assurer le suivi.
@@ -164,11 +245,15 @@
             <h2>6. Communication et divulgation</h2>
             <p>
               Nous ne vendons ni ne louons vos renseignements personnels.
-              Cloudflare fournit des services d’hébergement et traite les
-              requêtes de notre compteur. Des données peuvent être traitées
-              à l’extérieur du Québec. Nous limitons l’accès aux rapports et
-              ne publions pas les totaux. Nous pouvons communiquer des
-              renseignements lorsque la loi l’exige.
+              Cloudflare héberge irem.page et notre compteur. GitHub Pages
+              héberge Open 3D Winds et une copie du site d’IREM.
+              Ces fournisseurs peuvent traiter des renseignements à l’extérieur
+              du Québec et du Canada, notamment aux États-Unis, où la loi peut
+              permettre aux autorités d’y accéder. Pour en savoir plus sur les
+              fournisseurs et les mesures de protection lors des transferts,
+              communiquez avec notre responsable de la protection des renseignements personnels.
+              Nous limitons l’accès aux rapports et ne publions pas les totaux.
+              Nous pouvons communiquer des renseignements lorsque la loi l’exige.
             </p>
           </section>
 
@@ -178,32 +263,45 @@
               Nous conservons les courriels le temps de traiter votre demande.
               Vous pouvez nous demander de les supprimer. À mesure que de
               nouveaux totaux géographiques sont enregistrés, nous supprimons
-              ceux qui dépassent la période des 90 derniers jours. Votre choix
-              reste enregistré jusqu’à ce que vous le modifiiez ou effaciez
-              les données du site dans ce navigateur. Chaque nouveau mois
-              compté remplace le mois précédent dans le navigateur.
+              ceux qui dépassent la période des 90 derniers jours. Nous ne
+              supprimons pas automatiquement les totaux quotidiens des requêtes
+              adressées à IREM et des téléchargements d’Open 3D Winds.
+            </p>
+            <p>
+              Votre choix reste enregistré jusqu’à ce que vous le modifiiez
+              ou effaciez les données du site dans ce navigateur. Chaque nouveau
+              mois compté remplace le mois précédent. Cloudflare et GitHub
+              appliquent leurs propres délais de conservation aux données
+              d’hébergement et de sécurité.
             </p>
           </section>
 
           <section class="legal-section">
-            <h2>8. Vos droits (Loi 25 du Québec et LPRPDE (PIPEDA))</h2>
-            <p>Vous avez le droit de :</p>
-            <ul>
-              <li>Accéder aux renseignements personnels que nous détenons à votre sujet</li>
-              <li>Faire corriger des renseignements inexacts</li>
-              <li>
-                Retirer votre consentement et demander la suppression de vos
-                renseignements
-              </li>
-              <li>
-                Déposer une plainte auprès de la Commission d'accès à
-                l'information du Québec (CAI) si vous estimez que vos droits ont
-                été enfreints
-              </li>
-            </ul>
+            <h2>8. Vos droits</h2>
             <p>
-              Pour exercer l'un ou l'autre de ces droits, communiquez avec nous
-              à l'adresse <span data-contact="email"></span>.
+              Selon les lois québécoises et canadiennes applicables, vous pouvez
+              demander l’accès à vos renseignements, savoir comment nous les
+              avons utilisés ou communiqués, faire corriger les erreurs et retirer
+              votre consentement, sous réserve des limites légales. Vous pouvez
+              aussi demander leur suppression. Nous pourrions devoir vérifier
+              votre identité avant de communiquer ou de modifier des renseignements.
+            </p>
+            <p>
+              Lorsque le RGPD s’applique, vous pouvez aussi vous opposer au
+              traitement fondé sur nos intérêts légitimes et, selon le cas,
+              demander l’effacement, la limitation du traitement ou une copie
+              portable de vos données. Vous pouvez porter plainte auprès de
+              l’autorité de protection des données du lieu où vous résidez,
+              travaillez ou estimez qu’une infraction a été commise.
+            </p>
+            <p>
+              Écrivez au responsable de la protection des renseignements personnels
+              de l’IREM à <span data-contact="email"></span>. Précisez votre
+              demande ou votre plainte et le résultat souhaité. Le responsable
+              examine la situation, vous répond et fait apporter les corrections
+              justifiées. Vous pouvez également vous adresser à la Commission
+              d’accès à l’information du Québec ou, lorsque la LPRPDE s’applique,
+              au <a href="https://www.priv.gc.ca/fr/signaler-des-preoccupations/" rel="noreferrer">Commissariat à la protection de la vie privée du Canada</a>.
             </p>
           </section>
 
@@ -226,7 +324,7 @@
           </section>
 
           <section class="legal-section">
-            <h2>11. Contact</h2>
+            <h2 id="privacy-officer">11. Joindre le responsable de la protection des renseignements personnels</h2>
             <p>IREM, Institut de Recherche et Exploration Musicale</p>
             <p data-contact="email"></p>
             <p data-contact="address">Montréal, Québec, Canada</p>
@@ -257,6 +355,6 @@
 
     <script src="../js/config.js"></script>
     <script src="../js/main.js?v=394c804202"></script>
-    <script defer src="../js/places.js?v=7ec14dec0b"></script>
+    <script defer src="../js/places.js?v=58f4cef14c"></script>
   </body>
 </html>
